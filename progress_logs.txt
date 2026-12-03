@@ -1,0 +1,21 @@
+3 december:
+
+A brief, bounded parameter-sweep study. Avoid turning it into a separate sea-clutter research project.
+
+The reason is practical: 
+Before using these models to generate training data for our CNN, we need evidence that their outputs respond sensibly to changes in the radar observation geometry. A single operating point cannot establish that.
+
+one central question:
+
+How do GIT, Hybrid and NRL backscatter predictions vary with grazing angle, for fixed frequency, sea state, wind speed and wind aspect?
+
+We'll produce two plots:
+- HH: GIT, Hybrid and NRL versus grazing angle.
+- VV: GIT, Hybrid and NRL versus grazing angle.
+
+radar parameters: 
+
+FREQ_GHZ = 9.3
+SEA_STATE = 3
+WIND_SPEED = 3.16 * SEA_STATE**0.8
+WIND_ASPECT_DEG = 0.0
