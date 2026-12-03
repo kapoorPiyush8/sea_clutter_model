@@ -1,0 +1,4 @@
+1. GIT and NRL predictions are comparable at high sea states and larger grazing angles.
+2. At low grazing angles, particularly for sea state 3 and below, GIT predictions fall away more rapidly than NRL predictions.
+3. Hybrid can predict considerably greater backscatter than the other models at high grazing angles. the original NRL model provides upwind backscatter only. 
+4. Whitrow extends its angular dependence using the Hybrid models angular correction because the original NRL formulation does not provide that dependence. our implementation follows this assumption.
