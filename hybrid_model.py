@@ -11,7 +11,9 @@ class _HybridModel:
     def sigma0(self, grazing_deg: float, sea_state: float,
                wind_speed_ms: float, wind_aspect_deg: float,
                pol: Literal['HH', 'VV']) -> float:
-        fRF = self.freq_ghz
+        fRF_GHz = self.freq_ghz
+        fRF_Hz=fRF_GHz*1e9
+        #3/12/26: Revision 1: correct the defintion of fRF in hybrid modle to scale as per Hz scale not GHz scale
         lam = self.lam
         psi = np.deg2rad(grazing_deg)
         phi = np.deg2rad(wind_aspect_deg)
@@ -23,7 +25,7 @@ class _HybridModel:
         # Reference reflectivity (Eq. 15) — fRF in Hz in original, but model
         # uses GHz-scale log10 — paper's Eq 15 states fRF in Hz.
         # We use GHz directly in the log (matches tabulated values).
-        if fRF <= 12.5:
+        if  fRF_GHz <= 12.5:
             s0_ref = 22.4 * np.log10(fRF) - 266.8
         else:
             s0_ref = 3.25 * np.log10(fRF) - 71.25
@@ -50,10 +52,10 @@ class _HybridModel:
         if pol == 'VV':
             Kp = 0.0
         else:
-            if fRF < 3.0:
+            if fRF_GHz < 3.0:
                 Kp = (1.7 * np.log(hav + 0.015) - 3.8 * np.log(lam)
                       - 2.5 * np.log(psi + 0.0001) - 22.2)
-            elif fRF <= 10.0:
+            elif  fRF_GHz <= 10.0:
                 Kp = (1.1 * np.log(hav + 0.015) - 1.1 * lam
                       - 1.3 * np.log(psi + 0.0001) - 9.7)
             else:
