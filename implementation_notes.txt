@@ -2,3 +2,62 @@
 2. At low grazing angles, particularly for sea state 3 and below, GIT predictions fall away more rapidly than NRL predictions.
 3. Hybrid can predict considerably greater backscatter than the other models at high grazing angles. the original NRL model provides upwind backscatter only. 
 4. Whitrow extends its angular dependence using the Hybrid models angular correction because the original NRL formulation does not provide that dependence. our implementation follows this assumption.
+
+Result interpretation (4 december logs):
+
+GIT: Rapid increase at very low grazing angles, followed by a flattening trend. This is expected from the GIT multipath factor, which approaches saturation as grazing angle increases.
+
+Hybrid: A relatively gradual increase, with a change in slope around 0.4–0.5°.
+
+NRL: A comparatively smooth increase across the entire sweep.
+
+GIT model has a low angle dependence followed by a plateau, and specifically notes that GIT predictions fall away more rapidly than NRL at low grazing angles for sea state 3 and below.
+
+VV polarization:
+VV curves exhibit a different ordering.
+
+At low grazing angles, GIT is below Hybrid.
+
+At intermediate angles, GIT and Hybrid become close.
+
+At higher angles, Hybrid predicts greater backscatter than GIT.
+
+NRL starts below both and eventually becomes the highest.
+
+
+Note on NRL upwind scatter:
+
+NRL model is based on Equation 27 of DSTO-TR-2864. That equation provides an upwind backscatter prediction.
+
+The report subsequently assumes an angular dependence for NRL based on the Hybrid model because the original NRL model does not specify wind-aspect dependence
+
+code uses the revised implementation:
+
+if pol == 'VV':
+    Kd = base * (
+        0.578 * np.cos(phi) +
+        1.09 * np.cos(2 * phi) - 1.0
+    )
+else:
+    Kd = base * (
+        1.54 * np.cos(phi) - 1.0
+    )
+
+implementation is not simply the original NRL equation; it is the NRL model supplemented by the report's revised angular dependence.
+
+Retaining this implementation for now, but separately verify its reference-angle normalization. In particular, the revised correction is nonzero at zero wind aspect, so we will later check how that relates to the upwind reference condition.
+
+Next Milestone:
+
+Moving towards radar received power. 
+
+we will introduce a sea surface cell resolution methodology rather than relying solely on calculating sigma matrix for RCS calculation.
+
+For the FMCW simulator, we suggest the following development order:
+
+1. Flat sea surface, with a range–azimuth resolution-cell grid.
+2. Spatially varying (sigma_0) using one of the three backscatter models.
+3. Equivalent RCS per resolution cell.
+4. Received power and complex voltage/IQ scaling.
+5. Doppler spectrum and temporal clutter statistics.
+6. Wave-height variation and surface geometry when needed.
